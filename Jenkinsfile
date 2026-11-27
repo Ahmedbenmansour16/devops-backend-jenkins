@@ -10,6 +10,13 @@ pipeline {
         timestamps()
         buildDiscarder(logRotator(numToKeepStr: '20'))
     }
+    environment {
+        MAVEN_OPTS = '-Dstyle.color=never -Djansi.strip=true'
+    }
+    triggers {
+        cron('H/2 * * * *')
+        githubPush()
+    }
     stages {
         stage('Checkout') {
             steps {
