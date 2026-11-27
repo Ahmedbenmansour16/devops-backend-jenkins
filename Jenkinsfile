@@ -20,6 +20,7 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
+                deleteDir()
                 git branch: 'main', url: 'https://github.com/Ahmedbenmansour16/devops-backend-jenkins.git'
             }
         }
